@@ -1,18 +1,20 @@
-﻿import express from "express";
+import express from "express";
+import verifyToken from "../middleware/authMiddleware.js";
+import authorizeRoles from "../middleware/roleMiddleware.js";
 
 const router = express.Router();
 
 // only admin can access this route
 
-router.get("/admin", (req, res) => {
+router.get("/admin", verifyToken, authorizeRoles("admin"), (req, res) => {
   res.send("Welcome Admin!");
 });
 
-router.get("/manager", (req, res) => {
+router.get("/manager", verifyToken, authorizeRoles("manager"), (req, res) => {
   res.send("Welcome Manager!");
 });
 
-router.get("/user", (req, res) => {
+router.get("/user", verifyToken, authorizeRoles("user"), (req, res) => {
   res.send("Welcome User!");
 });
 
